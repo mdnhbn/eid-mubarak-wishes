@@ -13,12 +13,25 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="responsive.css">
-    <!-- Mondiad Interstitial অ্যাড কোড (index.html <head> এ থাকবে) -->
-    <script async src="https://ss.mrmnd.com/interstitial.js" data-mndlstid="383d9a14-d36a-4448-a916-56324cc4bch2"></script>    
-    <!-- Adcash লাইব্রেরি লোডিং স্ক্রিপ্ট (index.html <head> এ থাকবে) -->
-    <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>    
+<meta name="description" content="ঈদ মোবারক! আপনার নাম দিয়ে সুন্দর ঈদ শুভেচ্ছা কার্ড তৈরি করে বন্ধুদের সাথে শেয়ার করুন।">
+    <meta property="og:title" content="ঈদ মোবারক শুভেচ্ছা">
+    <meta property="og:description" content="আপনার নাম দিয়ে ঈদ শুভেচ্ছা তৈরি করে শেয়ার করুন।">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#063d2e">
+    <style>
+      /* 2026 refresh: attractive, banner-only */
+      body{background:radial-gradient(900px 500px at 50% -10%,#147a5c 0%,transparent 60%),linear-gradient(160deg,#04291f,#075e46 55%,#03231a)!important}
+      .container{border:1px solid rgba(255,215,0,.55)!important;border-radius:22px!important;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 6px rgba(255,215,0,.06)!important;backdrop-filter:blur(6px)}
+      .eid-crescent{width:54px;height:54px;border-radius:50%;box-shadow:14px 6px 0 0 #ffd700;transform:rotate(-24deg);margin:18px auto 4px;position:relative;z-index:2;animation:eidFloat 3.2s ease-in-out infinite}
+      @keyframes eidFloat{0%,100%{transform:rotate(-24deg) translateY(0)}50%{transform:rotate(-24deg) translateY(-7px)}}
+      @media (prefers-reduced-motion:reduce){.eid-crescent{animation:none}}
+      .eid-banner-slot{margin:18px auto;padding:8px 6px 10px;max-width:500px;width:94%;text-align:center;position:relative;z-index:2}
+      .eid-banner-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:6px}
+      .eid-banner-slot iframe{max-width:100%}
+    </style>
 </head>
 <body lang="bn" data-theme="dark">
+    <div class="eid-crescent" aria-hidden="true"></div>
     <canvas id="fireworksCanvas"></canvas>
     <audio id="backgroundMusic" src="eidmubarak.mp3" loop preload="metadata"></audio>
     <div class="controls-top-right">
@@ -43,8 +56,7 @@
         </div>
     </div>
     <!-- অ্যাড প্লেসহোল্ডারগুলো -->
-    <div id="adsterraAd1Placeholder" style="text-align: center; margin-bottom: 15px; position: relative; z-index: 5;"></div>
-    <div id="mondiadReferralAdPlaceholder"></div>
+    <div class="eid-banner-slot"><span class="eid-banner-label">বিজ্ঞাপন · Ad</span><div id="adsterraAd1Placeholder"></div></div>
     <div class="container">
         <div id="greetingMessage" class="greeting-message"></div>
         <video id="eidVideo" src="eidmubarak.mp4" poster="poster_image.jpg" autoplay loop muted playsinline preload="metadata">
@@ -61,7 +73,6 @@
                 <span data-lang-key="generateCardButtonText">ই-কার্ড তৈরি ও ডাউনলোড করুন</span>
             </button>
             <div id="statusMessage"></div>
-            <div id="adverticaAdPlaceholder" style="text-align: center; margin-top: 20px;"></div>
         </div>
         <div id="generatedLinkContainer">
             <p data-lang-key="shareLinkManualText">এই লিঙ্কটি বন্ধুদের সাথে শেয়ার করুন (যদি অটো-শেয়ার কাজ না করে):</p>
@@ -90,7 +101,6 @@
                 <span id="currentHijriDate" data-lang-key="hijriDateLoading">ইসলামী তারিখ পরীক্ষা করা হচ্ছে...</span>
             </div>
         </div>
-        <div id="avisoAdPlaceholder"></div> <!-- Aviso অ্যাডের প্লেসহোল্ডার -->
     </footer>
     <!-- আপনার সাইটের প্রধান স্ক্রিপ্টগুলো -->
     <script src="hijri-date.js" defer></script>
