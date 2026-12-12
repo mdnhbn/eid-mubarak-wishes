@@ -29,6 +29,14 @@
       .eid-banner-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:6px}
       .eid-banner-slot iframe{max-width:100%}
     </style>
+<style>
+/* Original liquid-glass animation (not a copied component) */
+@keyframes liquidMorph{0%{border-radius:58% 42% 55% 45%/48% 60% 40% 52%;transform:translate(0,0) rotate(0)}50%{border-radius:42% 58% 40% 60%/58% 44% 56% 42%;transform:translate(30px,22px) rotate(20deg)}100%{border-radius:52% 48% 62% 38%/40% 56% 44% 60%;transform:translate(-14px,38px) rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+body::before,body::after{content:"";position:fixed;pointer-events:none;filter:blur(12px);opacity:.45;z-index:0;animation:liquidMorph 14s ease-in-out infinite alternate}
+body::before{width:380px;height:380px;left:-140px;top:-160px;background:radial-gradient(circle at 35% 35%,rgba(52,211,153,.85),rgba(5,150,105,.25) 62%,transparent 72%)}
+body::after{width:340px;height:340px;right:-120px;bottom:-150px;animation-delay:-7s;background:radial-gradient(circle at 40% 40%,rgba(251,191,36,.8),rgba(52,211,153,.2) 62%,transparent 72%)}
+</style>
 </head>
 <body lang="bn" data-theme="dark">
     <div class="eid-crescent" aria-hidden="true"></div>
